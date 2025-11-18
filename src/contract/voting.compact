@@ -1,0 +1,236 @@
+/**
+ * @file OpenVote: Private Voting on Midnight Network
+ * @author OpenVote Team
+ * @license MIT
+ *
+ * This contract implements ZK-based private voting where:
+ * - Anyone can create proposals with time limits
+ * - Each wallet can vote once per proposal (yay or nay)
+ * - Individual votes are private, only tallies are public
+ * - Results are revealed after voting period ends
+ */
+
+pragma language_version >= 0.16.0;
+
+import CompactStandardLibrary;
+
+// =====================
+// Data Structures
+// =====================
+
+// Vote choice: Yay (in favor) or Nay (against)
+export enum VoteChoice {
+  Yay,
+  Nay
+}
+
+// Proposal structure (public data)
+export struct Proposal {
+  id: Uint<64>,
+  title: Opaque<"string">,
+  description: Opaque<"string">,
+  creator: ZswapCoinPublicKey,
+  deadline: Uint<64>,  // Block height when voting closes
+  active: Boolean
+}
+
+// Vote tally structure (public counts)
+export struct VoteTally {
+  proposalId: Uint<64>,
+  yayCount: Uint<64>,
+  nayCount: Uint<64>,
+  totalVotes: Uint<64>
+}
+
+// =====================
+// Ledger State
+// =====================
+
+// Map of proposal ID to Proposal data (public)
+export ledger proposals: Map<Uint<64>, Proposal>;
+
+// Counter for total proposals created
+export ledger proposalCount: Counter;
+
+// Map of proposal ID to VoteTally (public vote counts)
+export ledger voteTallies: Map<Uint<64>, VoteTally>;
+
+// Map tracking whether a voter has voted on a proposal (private)
+// Key is hash of (voter public key + proposal ID)
+export ledger hasVoted: Map<Field, Boolean>;
+
+// =====================
+// Constructor
+// =====================
+
+constructor() {
+  proposalCount.increment(0);
+}
+
+// =====================
+// Helper Circuits
+// =====================
+
+// Generate a unique key for tracking whether someone has voted
+circuit generateVoteKey(voter: ZswapCoinPublicKey, proposalId: Uint<64>): Field {
+  return transientHash<[Bytes<32>, Uint<64>]>([voter.bytes, proposalId]);
+}
+
+// =====================
+// Main Circuits
+// =====================
+
+// Create a new proposal
+// Anyone can create a proposal by providing title, description, and duration
+export circuit createProposal(
+  title: Opaque<"string">,
+  description: Opaque<"string">,
+  durationBlocks: Uint<64>
+): Uint<64> {
+  const creator = ownPublicKey();
+  const proposalId = (proposalCount.read() + 1) as Uint<64>;
+  
+  // Calculate deadline based on current block height
+  // Note: In a real implementation, you'd get block height from ledger context
+  // For now, we'll use a simple counter-based approach
+  const deadline = (proposalId + durationBlocks) as Uint<64>; // Simplified deadline calculation
+  
+  const newProposal = Proposal {
+    id: proposalId,
+    title: title,
+    description: description,
+    creator: creator,
+    deadline: deadline,
+    active: true
+  };
+  
+  // Store proposal in ledger
+  proposals.insert(disclose(proposalId), disclose(newProposal));
+  
+  // Initialize vote tally
+  const initialTally = VoteTally {
+    proposalId: proposalId,
+    yayCount: 0,
+    nayCount: 0,
+    totalVotes: 0
+  };
+  
+  voteTallies.insert(disclose(proposalId), disclose(initialTally));
+  
+  // Increment proposal counter
+  proposalCount.increment(1);
+  
+  return proposalId;
+}
+
+// Cast a vote on a proposal (ZK proof of voting eligibility)
+// The vote choice is public (to update tallies), but voter identity remains private via ZK
+export circuit castVote(proposalId: Uint<64>, choice: VoteChoice): [] {
+  const voter = ownPublicKey();
+  
+  // Generate unique vote key (private - proves eligibility without revealing identity)
+  const voteKey = generateVoteKey(voter, proposalId);
+  
+  // Check that proposal exists
+  assert(proposals.member(disclose(proposalId)), "Proposal does not exist");
+  
+  // Get proposal data
+  const proposal = proposals.lookup(disclose(proposalId));
+  
+  // Verify proposal is active
+  assert(proposal.active, "Proposal is not active");
+  
+  // Check if already voted (private check via ZK - prevents double voting without revealing who voted)
+  assert(!hasVoted.member(disclose(voteKey)), "Already voted on this proposal");
+  
+  // Mark that this voter has voted (stored privately via hash)
+  hasVoted.insert(disclose(voteKey), disclose(true));
+  
+  // Update public tally (choice must be disclosed to update ledger state)
+  const currentTally = voteTallies.lookup(disclose(proposalId));
+  const disclosedChoice = disclose(choice);
+  
+  // Update vote counts based on choice
+  if (disclosedChoice == VoteChoice.Yay) {
+    const updatedTally = VoteTally {
+      proposalId: proposalId,
+      yayCount: (currentTally.yayCount + 1) as Uint<64>,
+      nayCount: currentTally.nayCount,
+      totalVotes: (currentTally.totalVotes + 1) as Uint<64>
+    };
+    voteTallies.insert(disclose(proposalId), disclose(updatedTally));
+  } else {
+    const updatedTally = VoteTally {
+      proposalId: proposalId,
+      yayCount: currentTally.yayCount,
+      nayCount: (currentTally.nayCount + 1) as Uint<64>,
+      totalVotes: (currentTally.totalVotes + 1) as Uint<64>
+    };
+    voteTallies.insert(disclose(proposalId), disclose(updatedTally));
+  }
+}
+
+// Close a proposal (only creator can close, only after deadline)
+export circuit closeProposal(proposalId: Uint<64>): [] {
+  const caller = ownPublicKey();
+  
+  // Check that proposal exists
+  assert(proposals.member(disclose(proposalId)), "Proposal does not exist");
+  
+  // Get proposal data
+  const proposal = proposals.lookup(disclose(proposalId));
+  
+  // Verify caller is the creator
+  assert(proposal.creator == caller, "Only creator can close proposal");
+  
+  // Verify proposal is still active
+  assert(proposal.active, "Proposal already closed");
+  
+  // Note: In production, check deadline has passed
+  // For now, allow creator to close anytime
+  
+  // Update proposal to inactive
+  const closedProposal = Proposal {
+    id: proposal.id,
+    title: proposal.title,
+    description: proposal.description,
+    creator: proposal.creator,
+    deadline: proposal.deadline,
+    active: false
+  };
+  
+  proposals.insert(disclose(proposalId), disclose(closedProposal));
+}
+
+// =====================
+// Query Circuits
+// =====================
+
+// Get proposal details
+export circuit getProposal(proposalId: Uint<64>): Proposal {
+  assert(proposals.member(disclose(proposalId)), "Proposal does not exist");
+  return proposals.lookup(disclose(proposalId));
+}
+
+// Get vote tally for a proposal
+export circuit getVoteTally(proposalId: Uint<64>): VoteTally {
+  assert(voteTallies.member(disclose(proposalId)), "Proposal does not exist");
+  return voteTallies.lookup(disclose(proposalId));
+}
+
+// Get total number of proposals
+export circuit getTotalProposals(): Uint<64> {
+  return proposalCount.read() as Uint<64>;
+}
+
+// Check if a proposal is still open for voting
+export circuit isVotingOpen(proposalId: Uint<64>): Boolean {
+  if (!proposals.member(disclose(proposalId))) {
+    return false;
+  }
+  
+  const proposal = proposals.lookup(disclose(proposalId));
+  
+  // Note: In production, also check deadline against current block height
+  return proposal.active;
+}

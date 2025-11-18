@@ -1,0 +1,5 @@
+// Minimal test contract
+contract VotingContract {
+  circuit votingCircuit(): Void {
+  }
+}

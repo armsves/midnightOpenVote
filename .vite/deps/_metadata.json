@@ -1,0 +1,154 @@
+{
+  "hash": "04b11ab3",
+  "configHash": "6ab2e868",
+  "lockfileHash": "23aa75d4",
+  "browserHash": "e0aefbb7",
+  "optimized": {
+    "@midnight-ntwrk/compact-runtime": {
+      "src": "../../node_modules/@midnight-ntwrk/compact-runtime/dist/runtime.js",
+      "file": "@midnight-ntwrk_compact-runtime.js",
+      "fileHash": "d1e85c5d",
+      "needsInterop": true
+    },
+    "react": {
+      "src": "../../node_modules/react/index.js",
+      "file": "react.js",
+      "fileHash": "10480fe5",
+      "needsInterop": true
+    },
+    "react-dom": {
+      "src": "../../node_modules/react-dom/index.js",
+      "file": "react-dom.js",
+      "fileHash": "650de555",
+      "needsInterop": true
+    },
+    "react/jsx-dev-runtime": {
+      "src": "../../node_modules/react/jsx-dev-runtime.js",
+      "file": "react_jsx-dev-runtime.js",
+      "fileHash": "94666c2d",
+      "needsInterop": true
+    },
+    "react/jsx-runtime": {
+      "src": "../../node_modules/react/jsx-runtime.js",
+      "file": "react_jsx-runtime.js",
+      "fileHash": "d3575531",
+      "needsInterop": true
+    },
+    "@midnight-ntwrk/ledger": {
+      "src": "../../node_modules/@midnight-ntwrk/ledger/midnight_ledger_wasm.js",
+      "file": "@midnight-ntwrk_ledger.js",
+      "fileHash": "564a61ef",
+      "needsInterop": false
+    },
+    "@midnight-ntwrk/midnight-js-contracts": {
+      "src": "../../node_modules/@midnight-ntwrk/midnight-js-contracts/dist/index.mjs",
+      "file": "@midnight-ntwrk_midnight-js-contracts.js",
+      "fileHash": "5b7ca77e",
+      "needsInterop": false
+    },
+    "@midnight-ntwrk/midnight-js-fetch-zk-config-provider": {
+      "src": "../../node_modules/@midnight-ntwrk/midnight-js-fetch-zk-config-provider/dist/index.mjs",
+      "file": "@midnight-ntwrk_midnight-js-fetch-zk-config-provider.js",
+      "fileHash": "0a79d1b0",
+      "needsInterop": false
+    },
+    "@midnight-ntwrk/midnight-js-http-client-proof-provider": {
+      "src": "../../node_modules/@midnight-ntwrk/midnight-js-http-client-proof-provider/dist/index.mjs",
+      "file": "@midnight-ntwrk_midnight-js-http-client-proof-provider.js",
+      "fileHash": "f16b38ed",
+      "needsInterop": false
+    },
+    "@midnight-ntwrk/midnight-js-indexer-public-data-provider": {
+      "src": "../../node_modules/@midnight-ntwrk/midnight-js-indexer-public-data-provider/dist/index.mjs",
+      "file": "@midnight-ntwrk_midnight-js-indexer-public-data-provider.js",
+      "fileHash": "32f96758",
+      "needsInterop": false
+    },
+    "@midnight-ntwrk/midnight-js-level-private-state-provider": {
+      "src": "../../node_modules/@midnight-ntwrk/midnight-js-level-private-state-provider/dist/index.mjs",
+      "file": "@midnight-ntwrk_midnight-js-level-private-state-provider.js",
+      "fileHash": "0fcdfacd",
+      "needsInterop": false
+    },
+    "@midnight-ntwrk/midnight-js-network-id": {
+      "src": "../../node_modules/@midnight-ntwrk/midnight-js-network-id/dist/index.mjs",
+      "file": "@midnight-ntwrk_midnight-js-network-id.js",
+      "fileHash": "05afb5d7",
+      "needsInterop": false
+    },
+    "@midnight-ntwrk/midnight-js-types": {
+      "src": "../../node_modules/@midnight-ntwrk/midnight-js-types/dist/index.mjs",
+      "file": "@midnight-ntwrk_midnight-js-types.js",
+      "fileHash": "da6041dd",
+      "needsInterop": false
+    },
+    "@midnight-ntwrk/zswap": {
+      "src": "../../node_modules/@midnight-ntwrk/zswap/midnight_zswap_wasm.js",
+      "file": "@midnight-ntwrk_zswap.js",
+      "fileHash": "b2df8603",
+      "needsInterop": false
+    },
+    "react-dom/client": {
+      "src": "../../node_modules/react-dom/client.js",
+      "file": "react-dom_client.js",
+      "fileHash": "8d8aaa36",
+      "needsInterop": true
+    },
+    "rxjs": {
+      "src": "../../node_modules/rxjs/dist/esm5/index.js",
+      "file": "rxjs.js",
+      "fileHash": "9478ecd7",
+      "needsInterop": false
+    },
+    "rxjs/operators": {
+      "src": "../../node_modules/rxjs/dist/esm5/operators/index.js",
+      "file": "rxjs_operators.js",
+      "fileHash": "c9f74deb",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "chunk-VYZJRXNI": {
+      "file": "chunk-VYZJRXNI.js"
+    },
+    "chunk-4SHHRN5I": {
+      "file": "chunk-4SHHRN5I.js"
+    },
+    "chunk-42UWE3L5": {
+      "file": "chunk-42UWE3L5.js"
+    },
+    "chunk-ZAZMMPSM": {
+      "file": "chunk-ZAZMMPSM.js"
+    },
+    "chunk-ZZLBGYQN": {
+      "file": "chunk-ZZLBGYQN.js"
+    },
+    "chunk-65KY755N": {
+      "file": "chunk-65KY755N.js"
+    },
+    "chunk-6UURF3YX": {
+      "file": "chunk-6UURF3YX.js"
+    },
+    "chunk-IZJAJIM2": {
+      "file": "chunk-IZJAJIM2.js"
+    },
+    "chunk-UHTUY4BR": {
+      "file": "chunk-UHTUY4BR.js"
+    },
+    "chunk-EDDV2GWR": {
+      "file": "chunk-EDDV2GWR.js"
+    },
+    "chunk-ZBA5PA34": {
+      "file": "chunk-ZBA5PA34.js"
+    },
+    "chunk-37BZLWOS": {
+      "file": "chunk-37BZLWOS.js"
+    },
+    "chunk-IBMLFDCF": {
+      "file": "chunk-IBMLFDCF.js"
+    },
+    "chunk-V4OQ3NZ2": {
+      "file": "chunk-V4OQ3NZ2.js"
+    }
+  }
+}

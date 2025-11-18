@@ -1,0 +1,45 @@
+{
+  "_readme": [
+    "This is an example configuration file. To use it, rename this file to 'app.config.json' in the 'public' directory.",
+    "Then, fill in your actual API keys, WalletConnect Project ID, and custom RPC URLs as needed.",
+    "The baked-in defaults for this exported form will be used if this file is not renamed or if specific settings are omitted.",
+    "This network type (midnight) does not have a pre-defined primaryExplorerApiIdentifier. Update the generic placeholder if using dynamic ABI loading.",
+    "API keys and other sensitive information should be managed securely."
+  ],
+  "networkServiceConfigs": {
+    "_comment": "No specific block explorer API key is strictly required for the default functionality of this exported form, as the contract ABI is pre-loaded. However, you can configure one here if you plan to extend this application to dynamically fetch ABIs for other contracts on this network, or for future features.",
+    "CONFIGURE_EXPLORER_API_KEY_FOR_MIDNIGHT_TESTNET": {
+      "apiKey": "YOUR_API_KEY_FOR_Midnight Testnet_EXPLORER",
+      "_comment": "API key for the block explorer for Midnight Testnet. Update the key name to a specific service identifier if known, or define 'primaryExplorerApiIdentifier' on its NetworkConfig in the builder app."
+    }
+  },
+  "globalServiceConfigs": {
+    "walletui": {
+      "_comment": "Wallet UI configuration is ecosystem-specific. Example: { 'stellar': { 'kitName': 'stellar-wallets-kit', 'kitConfig': {} }, 'evm': { 'kitName': 'rainbowkit', 'kitConfig': {} }, 'default': { 'kitName': 'custom', 'kitConfig': {} } }",
+      "stellar": {
+        "kitName": "stellar-wallets-kit",
+        "kitConfig": {}
+      },
+      "evm": {
+        "kitName": "rainbowkit",
+        "kitConfig": {}
+      },
+      "default": {
+        "kitName": "custom",
+        "kitConfig": {}
+      }
+    },
+    "walletconnect": {
+      "projectId": "YOUR_WALLETCONNECT_PROJECT_ID_HERE",
+      "_comment": "WalletConnect Project ID, required if you intend to use WalletConnect."
+    }
+  },
+  "rpcEndpoints": {
+    "midnight-testnet": "YOUR_MIDNIGHT_TESTNET_RPC_URL_HERE_IF_NEEDED",
+    "_comment_for_midnight-testnet": "Optional: Provide a custom RPC URL for the Midnight Testnet network. If omitted, a default public RPC will be used."
+  },
+  "featureFlags": {
+    "exampleFeatureInExportedApp": true
+  },
+  "defaultLanguage": "en"
+}
